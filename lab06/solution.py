@@ -2,7 +2,7 @@ def count_by_extension(paths: list[str]) -> dict[str, int]:
     ans = {}
     for parts in paths:
         parts = parts.strip().lower().split('/')[-1].split('.')
-        if len(parts) > 1:
+        if len(parts) > 1 and parts[0] != "":
             ext = parts[-1]
         else:
             ext = ""
