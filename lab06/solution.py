@@ -1,52 +1,33 @@
-def count_by_extension(paths):
-    res = {}
-    for p in paths:
-        parts = p.split("/")
-        filename = parts[-1]
-        
-        dot_index = filename.rfind(".")
-        
-        if dot_index <= 0:
+def count_by_extension(paths: list[str]) -> dict[str, int]:
+    ans = {}
+    for parts in paths:
+        parts = parts.strip().lower().split('/')[-1].split('.')
+        if len(parts) > 1:
+            ext = parts[-1]
+        else:
             ext = ""
-        else:
-            ext = filename[dot_index + 1:].lower()
-            
-        if ext in res:
-            res[ext] += 1
-        else:
-            res[ext] = 1
-    return res
-
-
-def deepest_path(paths):
-    if len(paths) == 0:
-        return ""
-    
-    best = paths[0]
-    best_slashes = best.count("/")
-
-    for p in paths[1:]:
-        slashes = p.count("/")
-        if slashes > best_slashes:
-            best_slashes = slashes
-            best = p
-        elif slashes == best_slashes:
-            if p < best:
-                best = p
-
-    return best
-
-
-def human_size(n_bytes):
-    units = ["Б", "КБ", "МБ", "ГБ", "ТБ"]
-    val = float(n_bytes)
-    idx = 0
-    
-    while val >= 1024 and idx < len(units) - 1:
-        val = val / 1024
-        idx += 1
+        ans[ext] = ans.get(ext,0) + 1
+    return ans
+def deepest_path(paths: list[str]) -> str:
+    m = 0
+    ans = ""
+    for path in paths:
+        count = path.strip().split('/')
+        name = path
+        if m == len(count):
+            ans = min(name, ans)
+        elif m < len(count):
+            ans = name
+            m = len(count)
+    return ans
+def human_size(n_bytes: int) -> str:
+    count = 0
+    ed = ['Б','КБ','МБ','ГБ','ТБ']
+    ans = str(n_bytes) + ' Б'
+    while n_bytes >= 1024 and count < 4:
+        count += 1
+        n_bytes /= 1024
+        ans = str(round(n_bytes, 1)) + " " + ed[count]
+    return ans
         
-    if idx == 0:
-        return str(int(val)) + " Б"
-    
-    return f"{round(val, 1):.1f} {units[idx]}"
+        
